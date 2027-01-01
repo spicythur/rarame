@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rarame屋 · Seblak racikan, cara kedai Jepang</title>
+<meta name="description" content="Rarame: seblak racikan Bandung dengan cara pesan kedai Jepang. Centang topping, pilih kuah, tantang level pedasmu.">
+<meta name="theme-color" content="#CA2F1A">
+<meta property="og:title" content="Rarame屋 · Seblak racikan, cara kedai Jepang">
+<meta property="og:description" content="Centang topping, pilih kuah, tantang level pedasmu.">
+<meta property="og:type" content="website">
+<!-- waktu online: ganti jadi alamat lengkap, mis. https://domain/assets/og.jpg -->
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23CA2F1A'/%3E%3Ctext x='32' y='47' font-size='42' text-anchor='middle' fill='%23F6EBDD' font-family='serif'%3E屋%3C/text%3E%3C/svg%3E">
+<!--
+  HI-FI · PALET A "WASHI & VERMILION"
+  Cerita: satu halaman = satu kunjungan ke kedai (4 babak).
+  Font judul: Potta One (dikunci 1 Jan 2027).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Potta+One&family=Yuji+Syuku&family=DotGothic16&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ================= 1. TOKEN ================= */
+:root{
+  --washi:#F6EBDD;  --washi-2:#EEDCC6;
+  --shu:#CA2F1A;    --shu-tua:#A8261A;   /* vermilion: judul/tombol · versi tua: teks body */
+  --sumi:#1E1A1A;   --sakura:#F2A7B8;    --kin:#C9A24A;
+  --f-judul:"Potta One","Hiragino Sans",sans-serif;
+  --f-aksen:"Yuji Syuku","Hiragino Mincho ProN",serif;
+  --f-tiket:"DotGothic16",ui-monospace,monospace;
+  --f-body:"Plus Jakarta Sans",system-ui,sans-serif;
+  --judul-track:0;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --garis:5px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:clamp(14px,1.11vw,18px)}
+body{background:var(--washi);color:var(--shu-tua);font-family:var(--f-body);font-size:1rem;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover}
+::selection{background:var(--shu);color:var(--washi)}
+
+.judul{font-family:var(--f-judul);font-weight:400;color:var(--shu);line-height:.98;letter-spacing:var(--judul-track);text-transform:uppercase}
+.aksen{font-family:var(--f-aksen);font-weight:400;color:var(--shu);line-height:1.1}
+.tiket{font-family:var(--f-tiket);letter-spacing:.04em}
+.label{font-family:var(--f-tiket);text-transform:uppercase;letter-spacing:.08em;font-size:.85rem}
+
+/* tekstur kertas washi + grain */
+main>section{overflow-x:clip}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.28;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.frame{border-inline:var(--garis) solid var(--shu)}
+
+/* tombol: garis ganda (pola Tacos Aquí) */
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--f-judul);text-transform:uppercase;font-size:1rem;letter-spacing:.03em;line-height:1;
+  padding:1.15rem 1.6rem;background:var(--shu);color:var(--washi);border:2px solid var(--shu);outline:2px solid var(--washi);outline-offset:-7px;transition:background .25s,color .25s,outline-color .25s}
+.btn:hover{background:var(--washi);color:var(--shu);outline-color:var(--shu)}
+.btn.ghost{background:transparent;color:var(--shu);outline-color:transparent}
+.btn.ghost:hover{background:var(--shu);color:var(--washi)}
+.on-dark .btn{background:var(--washi);color:var(--sumi);border-color:var(--washi);outline-color:var(--sumi)}
+
+/* stempel hanko */
+.hanko{display:inline-grid;place-items:center;width:5.2rem;height:5.2rem;border:3px solid var(--shu);color:var(--shu);border-radius:.6rem;
+  font-family:var(--f-aksen);font-size:1.6rem;line-height:1;text-align:center;transform:rotate(-8deg);background:rgba(202,47,26,.04)}
+.hanko small{display:block;font-family:var(--f-tiket);font-size:.75rem;margin-top:.25rem}
+.hanko.kin{border-color:var(--kin);color:#7A5C17}
+.hanko small,.label,.step .n,.chapter .t,.aksen,.paper h4,.paper header .no,.paper .total,.nav li a,footer h3,.card .row .link{color:var(--shu-tua)}
+.hanko.kin small{color:#7A5C17}.lv-row.max .hanko small{color:inherit}
+.nav:not(.solid) li a{color:var(--washi)}
+
+/* kelopak sakura */
+.petal{position:absolute;width:16px;height:12px;background:var(--sakura);border-radius:100% 0 100% 0;opacity:.95;pointer-events:none}
+
+/* ================= 2. NAV ================= */
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 2.4rem;
+  transition:background .4s,color .4s;color:var(--washi)}
+.nav.solid{background:var(--washi);color:var(--shu);box-shadow:0 1px 0 var(--shu)}
+.logo{display:flex;align-items:baseline;gap:.2rem;font-family:var(--f-judul);font-size:1.9rem;line-height:1;text-transform:uppercase}
+.logo span{font-family:var(--f-aksen);font-size:1.5rem}
+.nav ul{display:flex;gap:2.2rem;list-style:none}
+.nav li a{font-family:var(--f-tiket);text-transform:uppercase;letter-spacing:.1em;font-size:.9rem}
+.nav .btn{padding:.9rem 1.2rem;font-size:.85rem}
+.nav:not(.solid) .btn{background:var(--washi);color:var(--shu);border-color:var(--washi);outline-color:var(--shu)}
+
+
+/* ================= 3. BABAK 1 · MASUK KEDAI ================= */
+.entry{position:relative;height:100vh;overflow:hidden;background:var(--sumi)}
+.entry .photo{position:absolute;inset:0}
+.entry .photo img{position:absolute;inset:0;transform:scale(1.15);opacity:0}
+.entry .photo img.lama{opacity:1;z-index:1}
+.entry .photo img.on{opacity:1;z-index:2;transition:opacity 1.4s ease-in-out}
+.entry .photo::after{content:"";position:absolute;inset:0;z-index:3;background:radial-gradient(ellipse at 50% 48%,rgba(20,16,16,.38),transparent 70%),linear-gradient(rgba(20,16,16,.66),rgba(20,16,16,.52) 40%,rgba(20,16,16,.72))}
+.entry .welcome{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--washi);z-index:2;padding:0 2rem}
+.entry .welcome .aksen{color:var(--sakura);font-size:2.4rem}
+.entry .welcome h1{color:var(--washi);font-size:clamp(3rem,6.6vw,7.5rem);margin:.6rem 0 1rem}
+.hero-btn{margin-top:2rem}
+.entry .welcome p{font-size:1.25rem;max-width:34rem;margin:0 auto;color:rgba(246,235,221,.9)}
+/* LOADING SCREEN: noren 4 helai kain, tersibak setelah halaman siap */
+.loader{position:fixed;inset:0;z-index:100;background:var(--sumi)}
+html.loading{overflow:hidden}
+.noren{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+.marquee{display:flex;overflow:hidden;background:var(--shu);color:var(--washi);border-block:var(--garis) solid var(--shu)}
+/* marquee nempel di bawah hero (pola Tacos Aquí) */
+.entry .marquee{position:absolute;left:0;right:0;bottom:0;z-index:3;border-bottom:0}
+.marquee .track{display:flex;flex-shrink:0;animation:slide 32s linear infinite}
+.marquee span{font-family:var(--f-judul);text-transform:uppercase;font-size:1.25rem;padding:1.05rem 0 1.05rem 2.6rem;white-space:nowrap;display:flex;align-items:center;gap:2.6rem}
+.marquee span::after{content:"";width:16px;height:16px;background:var(--sakura);border-radius:100% 0 100% 0;transform:rotate(-20deg)}
+@keyframes slide{to{transform:translateX(-100%)}}
+
+.thesis{text-align:center;padding:9rem 2rem 9.5rem;position:relative}
+.thesis .aksen{font-size:2rem;display:block;margin-bottom:1.4rem}
+.thesis h2{font-size:clamp(2.6rem,5.4vw,6.2rem);max-width:68rem;margin:0 auto}
+.thesis h2 .w{display:inline-block;opacity:.12}
+.thesis h2 em{font-style:normal;color:var(--sumi)}
+.thesis .hanko{position:absolute;right:8%;top:5rem}
+.thesis .hanko.kin{left:8%;right:auto;top:auto;bottom:5rem;transform:rotate(9deg)}
+
+/* ================= 4. BABAK 2 · RACIK ================= */
+.chapter{display:flex;align-items:center;gap:1.4rem;padding:0 2.4rem;margin-bottom:3rem}
+.chapter .t{font-family:var(--f-aksen);font-size:1.7rem;color:var(--shu)}
+.chapter hr{flex:1;border:0;border-top:1.5px solid var(--shu)}
+.on-dark .chapter .t,.on-dark .aksen{color:var(--sakura)} .on-dark .chapter hr{border-color:rgba(246,235,221,.4)}
+
+.story{padding:7.5rem 0 8rem;border-top:var(--garis) solid var(--shu)}
+.story-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:5rem;align-items:center;padding:0 5.5rem}
+.story h2{font-size:clamp(2.6rem,4.6vw,5.4rem);margin-bottom:2rem}
+.story h2 .aksen{display:block;font-size:.5em;margin-bottom:.4rem;text-transform:none}
+.story p{font-size:1.3rem;line-height:1.5;margin-bottom:1.2rem;max-width:34rem}
+.story .pics{position:relative;height:38rem}
+.story .pic{position:absolute;border:var(--garis) solid var(--shu);background:var(--washi-2);overflow:hidden}
+.story .pic.a{left:0;top:0;width:58%;height:72%}
+.story .pic.b{right:0;bottom:0;width:52%;height:62%}
+.story .pic figcaption{position:absolute;left:.8rem;bottom:.8rem;background:var(--washi);border:2px solid var(--shu);padding:.35rem .6rem;font-family:var(--f-tiket);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--shu)}
+
+/* kertas pesanan (dipin, terisi sambil scroll) */
+.order{position:relative;height:100vh;padding-top:4rem!important;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:4rem;padding:0 5.5rem;background:var(--washi-2);border-block:var(--garis) solid var(--shu);overflow:hidden}
+.order .steps{position:relative;height:22rem}
+.order .step{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center}
+.order .step .n{font-family:var(--f-tiket);font-size:1rem;letter-spacing:.15em}
+.order .step h3{font-family:var(--f-judul);font-weight:400;color:var(--shu);font-size:clamp(2.6rem,4.4vw,5rem);line-height:1;text-transform:uppercase;margin:.8rem 0 1.1rem}
+.order .step p{font-size:1.25rem;max-width:28rem}
+.order .step{opacity:0;transform:translateY(20px);transition:opacity .35s,transform .35s var(--ease)}
+.order .step.on{opacity:1;transform:none}
+.order .progress{display:flex;gap:.5rem;margin-top:1rem;position:absolute;bottom:-3.5rem;left:0}
+.order .progress i{width:2.6rem;height:5px;background:rgba(168,38,26,.2)}
+.order .progress i b{display:block;height:100%;background:var(--shu);transform-origin:left;transform:scaleX(0);transition:transform .4s var(--ease)}
+.order .progress i.on b{transform:scaleX(1)}
+
+.paper{position:relative;background:#FBF4EA;border:2px solid var(--shu);padding:2.2rem 2.4rem 2.6rem;box-shadow:12px 12px 0 var(--shu);transform:rotate(1.2deg);max-width:40rem;justify-self:center;width:100%}
+.paper::before{content:"";position:absolute;inset:8px;border:1px solid rgba(202,47,26,.45);pointer-events:none}
+.paper header{display:flex;justify-content:space-between;align-items:end;border-bottom:2px solid var(--shu);padding-bottom:.9rem;margin-bottom:1.3rem}
+.paper header .ttl{font-family:var(--f-judul);color:var(--shu);font-size:1.9rem;line-height:1;text-transform:uppercase}
+.paper header .ttl small{display:block;font-family:var(--f-aksen);font-size:1.05rem;text-transform:none;margin-bottom:.3rem}
+.paper header .no{font-family:var(--f-tiket);color:var(--shu);text-align:right;font-size:.9rem}
+.paper h4{font-family:var(--f-tiket);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:.85rem;color:var(--shu);margin:1.1rem 0 .6rem}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}
+.boxes.two{grid-template-columns:1fr 1fr}
+.boxes.six{grid-template-columns:repeat(6,1fr)}
+.cb{display:flex;align-items:center;gap:.5rem;border:1.5px solid rgba(202,47,26,.55);padding:.5rem .55rem;font-size:.85rem;font-weight:500;color:var(--shu-tua);background:#fff8;position:relative;cursor:pointer;transition:background .2s}
+.cb:hover{background:#fff}
+.cb input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.cb:has(:checked){--c:1;background:#fbdcd3}
+.cb:has(:focus-visible){outline:3px solid var(--sumi);outline-offset:2px}
+.cb i{width:15px;height:15px;border:1.5px solid var(--shu);position:relative;flex:none}
+.cb i::after{content:"";position:absolute;left:3px;top:-2px;width:6px;height:11px;border:solid var(--shu);border-width:0 3px 3px 0;transform:rotate(40deg) scale(var(--c,0));transform-origin:center;transition:transform .2s var(--ease)}
+.six .cb{justify-content:center;font-family:var(--f-tiket);font-size:1rem}
+.six .cb::after{content:"";position:absolute;inset:-6px;border:2.5px solid var(--shu);border-radius:50%;transform:scale(var(--c,0)) rotate(-8deg);transition:transform .25s var(--ease);pointer-events:none}
+.paper .total{position:relative;display:flex;justify-content:space-between;align-items:center;margin-top:1.4rem;padding-top:1rem;border-top:1.5px dashed var(--shu);font-family:var(--f-tiket);color:var(--shu)}
+.paper .total b{font-family:var(--f-judul);font-weight:400;font-size:1.8rem}
+.paper .aksi{display:flex;align-items:center;gap:1.4rem;margin-top:1rem}
+.paper .kosong{background:none;border:0;border-bottom:1.5px solid currentColor;color:var(--shu-tua);font:500 .95rem var(--f-body);cursor:pointer;padding:.7rem 0}
+.paper .pesan{margin-top:.8rem;font-size:.95rem;font-weight:500;min-height:1.5em}
+.paper .stamp{position:absolute;left:50%;top:-.6rem;opacity:0;transform:scale(2.2) rotate(-14deg);pointer-events:none;background:#FBF4EAd9}
+.paper.dicap .stamp{opacity:1;transform:scale(1) rotate(-12deg);transition:transform .28s cubic-bezier(.3,1.6,.6,1),opacity .12s}
+.jeda{position:absolute;right:1.6rem;bottom:6rem;z-index:4;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(246,235,221,.6);background:rgba(20,16,16,.45);display:grid;place-items:center;cursor:pointer}
+.jeda i{width:12px;height:14px;border:solid var(--washi);border-width:0 4px}
+.berhenti .jeda i{border:0;width:0;height:0;border-left:13px solid var(--washi);border-block:8px solid transparent;margin-left:3px}
+.berhenti :is(.track,.petal){animation-play-state:paused!important}
+.lewati{position:fixed;left:1rem;top:-5rem;z-index:110;background:var(--sumi);color:var(--washi);padding:.9rem 1.2rem}.lewati:focus{top:1rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.paper h4.lvl{display:flex;justify-content:space-between;gap:1rem}.lvl b{font-weight:400}
+button.btn{cursor:pointer}.nav .btn,.paper .btn,.paper .total>span:first-child{white-space:nowrap}
+:is(a,button):focus-visible{box-shadow:0 0 0 3px var(--washi),0 0 0 6px var(--sumi)}
+/* mode daftar: langkah tampil semua, tanpa pin (HP, layar pendek, animasi dimatikan) */
+.daftar .order{height:auto;min-height:100vh;padding-block:7rem!important}
+.daftar .order .steps{height:auto;display:grid;gap:1.6rem}
+.daftar .order .step{position:static;opacity:1;transform:none}
+.daftar .order .step h3{font-size:1.9rem;margin:.3rem 0 .4rem}
+.daftar .order .step h3 br,.daftar .order .progress{display:none}
+.daftar .order .step p{font-size:1.05rem}
+.nav-kanan{display:flex;align-items:center;gap:.8rem}
+.burger{display:none}
+.paket{margin:auto;width:min(34rem,calc(100vw - 2.4rem));max-height:90vh;overflow:auto;border:var(--garis) solid var(--shu);background:var(--washi);color:var(--shu-tua);padding:2.4rem}
+.paket::backdrop{background:rgba(30,26,26,.7)}
+.paket .aksen{font-size:1.5rem}.paket h2{font-size:2.6rem;margin:.4rem 0 1rem}
+.paket ul{list-style:none;margin:1.4rem 0 1.8rem}
+.paket li{display:grid;grid-template-columns:5rem 1fr auto;gap:1rem;align-items:baseline;padding:.9rem 0;border-top:1.5px solid var(--shu)}
+.paket li b,.paket li strong{font-family:var(--f-judul);font-weight:400;color:var(--shu);font-size:1.25rem}
+
+/* level pedas: section memanas saat discroll */
+.levels{padding:8rem 0 8.5rem;position:relative;overflow:clip;transition:none}
+.levels-grid{display:grid;grid-template-columns:26rem 1fr;gap:4.5rem;padding:0 5.5rem}
+.levels h2{font-size:clamp(3rem,5.4vw,6.4rem)}
+.levels h2 .aksen{display:block;font-size:.42em;text-transform:none;margin-top:.8rem}
+.levels .note{margin-top:1.6rem;font-size:1.1rem;max-width:22rem}
+.lv-row{display:grid;grid-template-columns:5.5rem 1fr auto;align-items:center;gap:1.4rem;padding:1.15rem 1.1rem;border-bottom:1.5px solid currentColor;transition:padding .25s,background .25s}
+.lv-row:first-child{border-top:1.5px solid currentColor}
+.lv-row:hover{padding-inline:1.8rem;background:rgba(202,47,26,.08)}
+.lv-row .hanko{width:3.6rem;height:3.6rem;font-size:1.5rem;transform:rotate(-6deg)}
+.lv-row h3{font-family:var(--f-judul);font-weight:400;text-transform:uppercase;font-size:1.8rem;line-height:1;color:inherit}
+.lv-row small{display:block;font-size:.95rem;font-weight:700;margin-top:.35rem}
+.chili{display:flex;gap:4px}
+.chili i{width:13px;height:22px;border-radius:50%/60% 60% 40% 40%;background:currentColor;transform:rotate(18deg)}
+.chili i.off{background:transparent;border:1.5px solid currentColor;opacity:.35}
+.lv-row.max{background:var(--shu);color:var(--washi);border-color:var(--shu)}
+.lv-row.max .hanko{border-color:var(--washi);color:var(--washi)}
+.lv-row.max .chili i{background:var(--sakura)}
+
+/* ================= 5. BABAK 3 · PAPAN KEDAI ================= */
+.board{background:var(--sumi);color:var(--washi);padding:8rem 0 9rem;border-top:var(--garis) solid var(--shu);position:relative;overflow:hidden}
+.board-head{display:flex;justify-content:space-between;align-items:end;padding:0 5.5rem;margin-bottom:4rem}
+.board h2{font-size:clamp(3rem,5.4vw,6.4rem);color:var(--washi)}
+.board h2 .aksen{color:var(--sakura);display:block;font-size:.42em;text-transform:none;margin-bottom:.6rem}
+.board-head .today{font-family:var(--f-tiket);font-size:1rem;letter-spacing:.1em;display:flex;align-items:center;gap:.7rem}
+.board-head .today b{background:var(--sakura);color:var(--sumi);padding:.35rem .7rem;font-weight:400}
+.rail{position:relative;padding:0 5.5rem}
+.rail::before{content:"";position:absolute;left:3rem;right:3rem;top:0;height:6px;background:#6b4a2b;border-radius:3px}
+.emas{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4rem}
+.ema{position:relative;padding-top:3.6rem;transform-origin:50% 0}
+.ema::before{content:"";position:absolute;left:50%;top:0;width:2px;height:3.6rem;background:var(--kin);transform:translateX(-50%)}
+.ema .wood{background:#E9D3B4;color:var(--sumi);clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);padding:3.4rem 1.2rem 1.6rem;text-align:center;min-height:19rem;display:flex;flex-direction:column;align-items:center;position:relative}
+.ema .wood::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(107,74,43,.08) 22px 24px);pointer-events:none}
+.ema .day{font-family:var(--f-tiket);font-size:.85rem;letter-spacing:.15em;color:var(--shu-tua)}
+.ema h3{font-family:var(--f-judul);font-weight:400;text-transform:uppercase;font-size:1.65rem;line-height:1;color:var(--shu);margin:.8rem 0 .6rem}
+.ema p{font-size:.95rem;font-weight:700}
+.ema .when{margin-top:auto;font-family:var(--f-tiket);font-size:.85rem;border-top:1.5px dashed rgba(30,26,26,.3);padding-top:.7rem;width:100%}
+.ema.today .wood{background:var(--sakura)}
+.ema.today::after{content:"HARI INI";position:absolute;top:2.4rem;right:-.4rem;background:var(--shu);color:var(--washi);font-family:var(--f-tiket);font-size:.75rem;letter-spacing:.1em;padding:.3rem .55rem;transform:rotate(8deg);z-index:2}
+
+.event{display:grid;grid-template-columns:1.1fr 1fr;margin:5rem 5.5rem 0;border:2px solid rgba(246,235,221,.35)}
+.event .ph{min-height:24rem;border-right:2px solid rgba(246,235,221,.35)}
+.event .body{padding:3rem 3.2rem;display:flex;flex-direction:column;justify-content:center}
+.event .tag{align-self:flex-start;border:1.5px solid var(--sakura);color:var(--sakura);border-radius:99px;padding:.35rem .9rem;font-family:var(--f-tiket);font-size:.85rem;margin-bottom:1.2rem}
+.event h3{font-family:var(--f-judul);font-weight:400;text-transform:uppercase;font-size:2.8rem;line-height:1;color:var(--washi);margin-bottom:1rem}
+.event p{font-size:1.15rem;color:rgba(246,235,221,.85);margin-bottom:1.8rem}
+
+.group{display:grid;grid-template-columns:1fr 1fr;border-block:var(--garis) solid var(--shu);background:var(--sakura)}
+.group .ph{min-height:42rem;border-right:var(--garis) solid var(--shu);overflow:hidden}
+.group .txt{padding:6rem 5rem;display:flex;flex-direction:column;justify-content:center;color:var(--sumi)}
+.group .aksen{font-size:2rem;margin-bottom:.8rem}
+.group h2{font-size:clamp(3rem,5vw,6rem);margin-bottom:1.8rem;color:#96200F}
+.group p{font-size:1.25rem;max-width:30rem;margin-bottom:2.4rem}
+
+/* ================= 6. BABAK 4 · PAMIT ================= */
+.loc{padding:8rem 0 8.5rem}
+.loc-head{display:grid;grid-template-columns:1fr 30rem;gap:4rem;align-items:end;padding:0 5.5rem;margin-bottom:4rem}
+.loc h2{font-size:clamp(3rem,5.4vw,6.4rem)}
+.loc-head p{font-size:1.2rem}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--garis);background:var(--shu);border-block:var(--garis) solid var(--shu)}
+.card{background:var(--washi);position:relative}
+.card .ph{height:30rem;position:relative;overflow:hidden}
+.card .ph::after{content:"";position:absolute;inset:0;background:rgba(30,26,26,.55);transition:background .5s}
+.card.lit .ph::after{background:rgba(30,26,26,.28)}
+.chochin{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);z-index:2;width:8.5rem;display:flex;flex-direction:column;align-items:center}
+.chochin .cap{width:62%;height:1.1rem;background:var(--sumi);border-radius:3px}
+.chochin .body{width:100%;height:13rem;border-radius:46%/22%;background:repeating-linear-gradient(180deg,var(--shu) 0 14px,#b82a17 14px 16px);
+  display:grid;place-items:center;position:relative;transition:box-shadow .6s,filter .6s;filter:brightness(.7)}
+.chochin .body b{writing-mode:vertical-rl;font-family:var(--f-judul);font-weight:400;color:var(--washi);font-size:1.7rem;letter-spacing:.1em;text-transform:uppercase}
+.card.lit .chochin .body{filter:brightness(1.08);box-shadow:0 0 50px 16px rgba(255,170,90,.55),0 0 120px 40px rgba(255,120,60,.25)}
+.chochin .tassel{width:3px;height:1.6rem;background:var(--sumi)}
+.card .status{position:absolute;left:0;right:0;bottom:1.4rem;text-align:center;z-index:2;color:var(--washi);font-weight:700}
+.card .status b{background:var(--sakura);color:var(--sumi);padding:.15rem .5rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 2rem}
+.card .row .link{font-family:var(--f-tiket);text-transform:uppercase;letter-spacing:.08em;border-bottom:2px solid var(--shu);color:var(--shu)}
+
+.farewell{position:relative;background:var(--shu);color:var(--washi);text-align:center;padding:10rem 2rem;overflow:hidden;border-inline:var(--garis) solid var(--shu)}
+.farewell .box{display:inline-block;border:var(--garis) solid var(--washi);outline:2px solid var(--washi);outline-offset:12px;padding:4.5rem 6rem;position:relative;z-index:2}
+.farewell .aksen{color:var(--washi);font-size:2.2rem;display:block;margin-bottom:1rem}
+.farewell h2{color:var(--washi);font-size:clamp(3rem,6vw,7rem)}
+.farewell .acts{display:flex;gap:1.2rem;justify-content:center;margin-top:2.8rem}
+.farewell .btn{background:var(--washi);color:var(--shu);border-color:var(--washi);outline-color:var(--shu)}
+.farewell .btn:hover{background:var(--shu);color:var(--washi);outline-color:var(--washi)}
+.fall .petal{top:-20px;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx,60px),110vh) rotate(540deg)}}
+
+.foot-marquee{display:flex;overflow:hidden;background:var(--sakura);color:var(--sumi);border:var(--garis) solid var(--shu);border-top:0}
+.foot-marquee .track{display:flex;flex-shrink:0;animation:slide 30s linear infinite}
+.foot-marquee span{font-family:var(--f-tiket);text-transform:uppercase;letter-spacing:.1em;padding:1rem 0 1rem 2.6rem;white-space:nowrap}
+footer{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3rem;padding:5rem 5.5rem 2.5rem;border-bottom:var(--garis) solid var(--shu)}
+footer .logo{color:var(--shu);font-size:2.6rem}
+footer h3{font-family:var(--f-tiket);font-weight:400;text-transform:uppercase;letter-spacing:.1em;font-size:.9rem;color:var(--shu);margin-bottom:1rem}
+footer li{list-style:none;margin-bottom:.35rem}footer li a{display:inline-block;padding:.2rem 0}footer li a:hover{text-decoration:underline}
+.legal{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--shu);padding-top:1.6rem;margin-top:2rem;font-size:.85rem;font-weight:500}
+
+.capture .grain{display:none}
+
+/* ===== tambahan: kuas, polaroid, tumpukan ===== */
+.brush{display:block;overflow:visible;pointer-events:none}
+.brush path{fill:none;stroke:var(--shu);stroke-width:12;stroke-linecap:round;filter:url(#kuas)}
+.hero-brush{width:min(34rem,62%);height:2.2rem;margin:.2rem auto 1.2rem}
+.hero-brush path{stroke:var(--sakura)}
+.thesis em{position:relative;display:inline-block}
+.brush.under{position:absolute;left:-4%;width:108%;bottom:-.18em;height:.32em;z-index:-1}
+.brush.under path{stroke-width:16;opacity:.9}
+.farewell-brush{width:min(26rem,80%);height:2rem;margin:.4rem auto 0}
+.farewell-brush path{stroke:var(--washi)}
+/* foto cerita jadi foto tempel */
+.story .pic{border:0;background:#FBF4EA;padding:.8rem .8rem 3.4rem;box-shadow:0 18px 40px -18px rgba(30,26,26,.45),0 2px 0 rgba(30,26,26,.08);overflow:visible}
+.story .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.story .pic::before{content:"";position:absolute;top:-1.1rem;left:50%;width:7.5rem;height:2.2rem;background:rgba(242,167,184,.78);transform:translateX(-50%) rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.08);z-index:2;
+  -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0),repeating-linear-gradient(0deg,#000 0 4px,transparent 4px 6px);-webkit-mask-composite:source-over}
+.story .pic.b::before{background:rgba(201,162,74,.7);transform:translateX(-50%) rotate(5deg)}
+.story .pic figcaption{left:0;right:0;bottom:.7rem;background:none;border:0;padding:0;text-align:center;font-family:var(--f-aksen);font-size:1.25rem;letter-spacing:0;text-transform:none;color:var(--sumi)}
+.story .pic.a figcaption{text-align:left;padding-left:1rem}
+.story .pic.a{transform:rotate(-6deg);height:80%}
+.story .pic.b{transform:rotate(5deg);height:72%}
+/* tumpukan mangkok */
+.pile{position:relative;height:86vh;min-height:34rem;overflow:hidden;background:var(--washi);border-inline:var(--garis) solid var(--shu);touch-action:pan-y}
+.pile-word{position:absolute;left:0;right:0;top:16%;text-align:center;font-size:16.5vw;line-height:.8;color:var(--shu);opacity:.95;user-select:none;pointer-events:none;white-space:nowrap}
+.pile-word span{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+.pile-items{position:absolute;inset:0}
+.pile .it{position:absolute;left:0;top:0;transform:translate(-999px,-999px);user-select:none;cursor:grab;will-change:transform}
+.pile .it:active{cursor:grabbing}
+.pile .bowl{width:13rem;height:13rem;border-radius:50%;box-shadow:0 0 0 6px var(--washi),0 0 0 9px var(--sumi),0 16px 30px -12px rgba(30,26,26,.5)}
+.pile .bowl.sm{width:10.5rem;height:10.5rem}
+.pile .hanko{position:absolute;margin:0;background:var(--washi)}
+.pile .tiket{padding:.9rem 1.3rem;background:var(--sumi);color:var(--washi);font-family:var(--f-tiket);font-size:1rem;letter-spacing:.1em;white-space:nowrap;border-radius:4px}
+.pile .tiket.pink{background:var(--sakura);color:var(--sumi)}
+.pile-hint{position:absolute;left:50%;transform:translateX(-50%);top:2.4rem;font-family:var(--f-tiket);font-size:.85rem;letter-spacing:.12em;color:var(--shu-tua);text-transform:uppercase}
+@media (pointer:coarse){.pile-hint{display:none}}
+
+/* ================= HP & TABLET KECIL ================= */
+@media (max-width:820px){
+  html{font-size:16px}
+  .nav{padding:.8rem 1.2rem}
+  .logo{font-size:1.6rem}.logo span{font-size:1.25rem}
+  .nav .btn{padding:.9rem 1rem;font-size:.8rem}
+  .burger{display:grid;place-content:center;gap:8px;width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer}
+  .burger i{display:block;width:26px;height:3px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease)}
+  .burger[aria-expanded="true"] i:first-child{transform:translateY(5.5px) rotate(45deg)}
+  .burger[aria-expanded="true"] i:last-child{transform:translateY(-5.5px) rotate(-45deg)}
+  .nav ul{position:absolute;top:100%;left:0;right:0;display:block;background:var(--washi);color:var(--shu);border-bottom:var(--garis) solid var(--shu);
+    visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
+  .nav ul.buka{visibility:visible;opacity:1;transform:none}
+  .nav li a{display:block;padding:1.1rem 1.4rem;font-family:var(--f-judul);font-size:1.5rem;letter-spacing:.02em;border-top:1.5px solid var(--shu)}
+
+  .story-grid,.levels-grid,.loc-head,.order,.event,.group,.loc-grid{grid-template-columns:minmax(0,1fr)}
+  .story-grid,.levels-grid,.loc-head,.board-head,.order{padding-inline:1.2rem}
+  .entry{height:100svh}
+  .entry .welcome{padding:0 1.2rem}.entry .welcome .aksen{font-size:1.2rem}.entry .welcome p{font-size:1.1rem}
+  .marquee span{font-size:1.05rem}
+  .thesis{padding:8.5rem 1.2rem}
+  .thesis .aksen{font-size:1.35rem}
+  .thesis .hanko{width:4.2rem;height:4.2rem;font-size:1.3rem;top:2.4rem}
+  .thesis .hanko.kin{top:auto;bottom:2.4rem}
+  .chapter{padding:0 1.2rem;gap:.9rem;margin-bottom:2rem}
+  .chapter .t{font-size:1.35rem}
+  .story,.levels,.board,.loc{padding-block:5rem}
+  .story-grid{gap:3rem}.story p{font-size:1.1rem}
+  .story .pics{height:25rem}.story .pic.a{left:.3rem}.story .pic.b{right:.5rem}
+  .story .pic figcaption{font-size:1rem}
+
+  .daftar .order{min-height:0;padding-block:5rem!important;gap:2.6rem}
+  .paper{padding:1.6rem 1.3rem 1.5rem;box-shadow:6px 6px 0 var(--shu);transform:rotate(.5deg);width:calc(100% - 6px);justify-self:start}
+  .paper header .ttl{font-size:1.55rem}.paper header .ttl small{font-size:.95rem}
+  .boxes{grid-template-columns:1fr 1fr}
+  .cb{min-height:44px;font-size:.95rem}
+  .boxes.six{gap:.35rem}.six .cb{padding:.3rem}
+  .paper .btn{padding-inline:1.3rem}
+  .paper .stamp{width:4.2rem;height:4.2rem;font-size:1.3rem;left:auto;top:auto;right:1.1rem;bottom:1.1rem}
+  .paper .total{position:static}.paper.dicap .pesan{padding-right:5rem}
+  .paper .pesan{min-height:3em}
+
+  .levels-grid{gap:2.4rem}
+  .lv-row,.lv-row:hover{grid-template-columns:3.2rem minmax(0,1fr) auto;gap:.9rem;padding:1rem .6rem}
+  .lv-row .hanko{width:3.1rem;height:3.1rem;font-size:1.3rem}
+  .lv-row h3{font-size:1.3rem}.lv-row small{font-size:.9rem}
+  .chili{gap:2px}.chili i{width:9px;height:16px}
+
+  .board-head{flex-direction:column;align-items:flex-start;gap:1.4rem;margin-bottom:2.6rem}
+  .rail{padding:0}.rail::before{left:0;right:0;border-radius:0}
+  .emas{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:0 1.2rem 1rem;scrollbar-width:none}
+  .ema{flex:0 0 62%;scroll-snap-align:center}
+  .event{margin:3rem 1.2rem 0}
+  .event .ph{min-height:0;height:15rem;border-right:0;border-bottom:2px solid rgba(246,235,221,.35)}
+  .event .body{padding:1.8rem 1.4rem}.event h3{font-size:2.1rem}
+  .group .ph{min-height:0;height:22rem;border-right:0;border-bottom:var(--garis) solid var(--shu)}
+  .group .txt{padding:3.5rem 1.2rem}.group .aksen{font-size:1.5rem}.group p{font-size:1.1rem}
+  .group h2{font-size:2.7rem}
+  .loc-head{gap:1.4rem;margin-bottom:2.6rem}
+  .card .ph{height:24rem}
+  .card .row{flex-direction:column;align-items:flex-start;gap:.8rem;padding:1.3rem 1.2rem}
+  .farewell{padding:6rem 1.6rem}.farewell .box{display:block;padding:3rem 1.2rem}
+  .farewell .aksen{font-size:1.25rem}.farewell h2{font-size:2.4rem}
+  .farewell .acts{flex-direction:column}.farewell .btn{justify-content:center}
+  .pile{height:70svh}
+  .pile .bowl{width:9rem;height:9rem}.pile .bowl.sm{width:7.5rem;height:7.5rem}
+  .pile .hanko{width:4rem;height:4rem;font-size:1.25rem}
+  footer{grid-template-columns:1fr 1fr;gap:2.2rem 1.4rem;padding:3.5rem 1.2rem 6rem}
+  footer>div:first-child{grid-column:1/-1}
+  footer li{margin:0;padding:.6rem 0}footer li:has(a){padding:0}footer li a{padding:.65rem 1rem .65rem 0;min-width:44px}
+  .card .row .link{padding:.7rem 0 .5rem}.logo{padding:.6rem 0}
+  .hero-btn{margin-top:1.6rem}.jeda{right:1rem;bottom:5.2rem}
+  .legal{flex-direction:column;gap:.5rem;margin-top:0}
+  .paket{padding:1.6rem 1.3rem}.paket h2{font-size:2.1rem}
+  .paket li{grid-template-columns:1fr auto}.paket li span{grid-row:2}
+}
+@media (max-width:380px){
+  .hero-btn{padding-inline:1rem;font-size:.9rem}.jeda{right:.6rem;bottom:4.9rem}
+  .logo{font-size:1.35rem}.nav{padding-inline:.9rem}.nav-kanan{gap:.3rem}.nav .btn{padding:.85rem .8rem;font-size:.75rem}
+  .paper .aksi{gap:.9rem}.paper .btn{padding-inline:1rem;font-size:.9rem}.paper .total b{font-size:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#cerita" class="lewati">Lewati ke isi</a>
+<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kuas"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+
+<!-- LOADING SCREEN: tirai noren -->
+<div class="loader" id="loader" role="status" aria-label="Memuat halaman">
+  <canvas class="noren" id="noren" aria-hidden="true"></canvas>
+</div>
+<script>document.documentElement.classList.add('loading')</script>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#entry" class="logo">Rarame<span>屋</span></a>
+  <nav aria-label="Utama"><ul id="menu">
+    <li><a href="#cerita">Cerita</a></li><li><a href="#pesan">Cara pesan</a></li><li><a href="#papan">Promo</a></li><li><a href="#lokasi">Lokasi</a></li>
+  </ul></nav>
+  <div class="nav-kanan">
+    <a href="#pesan" class="btn" data-isi>Pesan antar</a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- ================= BABAK 1 · MASUK KEDAI ================= -->
+<section class="entry" id="entry">
+  <div class="photo"><img src="assets/foto/pexels/kerupuk_pedas_landscape.jpg" alt="Kerupuk pedas merah di mangkok tanah liat, latar gelap" class="on"><img data-src="assets/foto/hero/pangsit_kuah_pedas.jpg" alt=""><img data-src="assets/foto/hero/lentera_kedai.jpg" alt=""><img data-src="assets/foto/hero/mie_kuah_bakso.jpg" alt=""></div>
+  <div class="welcome">
+    <div>
+      <span class="aksen">いらっしゃいませ · Wilujeng sumping</span>
+      <h1 class="judul">Seblak racikan,<br>cara kedai Jepang.</h1>
+      <svg class="brush hero-brush" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 26 C 110 12, 230 32, 330 20 S 520 14, 590 22"/></svg>
+      <p>Pilih topping, tentuin kuah, tantang level pedasmu. Kayak pesan ramen, tapi rasanya kencur Bandung.</p>
+      <a href="#pesan" class="btn hero-btn" data-isi>Isi kertas pesanan</a>
+    </div>
+  </div>
+  <button type="button" class="jeda" id="jeda" aria-pressed="false" aria-label="Jeda animasi"><i></i></button>
+  <div class="marquee" role="group" aria-label="Promo hari ini">
+    <div class="track"><span class="promo-hari">Jumat nyali: level 5 + es teh gratis</span><span>Ceker 2× lipat tiap Selasa</span><span>Kerupuk sepuasnya setelah 20.00</span><span>Bayar sesuai timbangan</span></div>
+    <div class="track" aria-hidden="true"><span class="promo-hari">Jumat nyali: level 5 + es teh gratis</span><span>Ceker 2× lipat tiap Selasa</span><span>Kerupuk sepuasnya setelah 20.00</span><span>Bayar sesuai timbangan</span></div>
+  </div>
+</section>
+
+
+<section class="thesis frame">
+  <span class="hanko">辛<small>PEDAS</small></span>
+  <span class="aksen">いただきます · selamat makan</span>
+  <h2 class="judul" id="thesis">Seblak Bandung, <em>dipesan<svg class="brush under" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 26 C 110 12, 230 32, 330 20 S 520 14, 590 22"/></svg></em> kayak ramen di kedai Tokyo. Racik sendiri, bayar sesuai timbangan.</h2>
+  <span class="hanko kin">屋<small>2024</small></span>
+</section>
+
+<!-- ================= BABAK 2 · RACIK ================= -->
+<section class="story frame" id="cerita">
+  <div class="chapter"><span class="t">Racik sesukamu</span><hr></div>
+  <div class="story-grid">
+    <div>
+      <h2 class="judul"><span class="aksen">kenapa Jepang?</span>Karena cara pesannya kembar.</h2>
+      <p>Di kedai ramen Jepang, kamu ngisi kertas pesanan: seberapa pedas, kuahnya kental atau nggak, topping apa aja. Di warung seblak prasmanan, kamu ngelakuin hal yang sama, cuma pakai mangkok sama timbangan.</p>
+      <p>Rarame ngegabungin dua-duanya: seblak kencur khas Bandung, disajikan dengan rapi dan sabarnya kedai Jepang.</p>
+    </div>
+    <div class="pics">
+      <figure class="pic a" data-speed="-0.08"><img src="assets/foto/pexels/kerupuk_kotak.jpg" alt="Kerupuk pedas dan kerupuk spiral di kotak kayu"><figcaption>pilih dulu…</figcaption></figure>
+      <figure class="pic b" data-speed="0.12"><img src="assets/foto/pexels/seblak_kuah_atas.jpg" alt="Seblak kuah merah dengan makaroni, ceker, dan jeruk limau"><figcaption>…jadinya gini</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="order frame" id="pesan">
+  <div>
+    <h2 class="sr">Cara pesan</h2>
+    <div class="steps">
+      <div class="step"><span class="n label">LANGKAH 1 / 4</span><h3>Centang <br>topping</h3><p>Kerupuk, ceker, bakso, sayur, apa aja. Bayarnya per 100 gram, jadi ambil secukupnya.</p></div>
+      <div class="step"><span class="n label">LANGKAH 2 / 4</span><h3>Pilih <br>kuah</h3><p>Biasa yang seger, atau kental yang creamy. Dua-duanya pakai kencur asli.</p></div>
+      <div class="step"><span class="n label">LANGKAH 3 / 4</span><h3>Tantang <br>level</h3><p>Lingkarin angka 0 sampai 5. Kami nggak tanggung jawab kalau kamu nangis.</p></div>
+      <div class="step"><span class="n label">LANGKAH 4 / 4</span><h3>Cap &amp; <br>tunggu</h3><p>Kasir ngecap kertasnya, nimbang mangkokmu, terus nomormu dipanggil pas seblaknya panas.</p></div>
+    </div>
+    <div class="progress"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  </div>
+  <form class="paper" id="paper" autocomplete="off" aria-label="Kertas pesanan">
+    <header>
+      <div class="ttl"><small>注文票 · kertas pesanan</small>Rarame屋</div>
+      <div class="no">NO. 0427<br><span id="jamKertas">JUM · 19:42</span></div>
+    </header>
+    <h4 id="g1">1 · Topping (Rp3.500 per 100 g)</h4>
+    <div class="boxes" id="tops" role="group" aria-labelledby="g1"><label class="cb"><input type="checkbox" name="top" value="Kerupuk" data-g="60"><i></i>Kerupuk</label><label class="cb"><input type="checkbox" name="top" value="Makaroni" data-g="80"><i></i>Makaroni</label><label class="cb"><input type="checkbox" name="top" value="Ceker" data-g="140"><i></i>Ceker</label><label class="cb"><input type="checkbox" name="top" value="Bakso" data-g="120"><i></i>Bakso</label><label class="cb"><input type="checkbox" name="top" value="Seafood" data-g="120"><i></i>Seafood</label><label class="cb"><input type="checkbox" name="top" value="Tulang" data-g="150"><i></i>Tulang</label><label class="cb"><input type="checkbox" name="top" value="Sayur" data-g="100"><i></i>Sayur</label><label class="cb"><input type="checkbox" name="top" value="Mie" data-g="100"><i></i>Mie</label></div>
+    <h4 id="g2">2 · Kuah</h4>
+    <div class="boxes two" id="kuah" role="radiogroup" aria-labelledby="g2"><label class="cb"><input type="radio" name="kuah" value="Biasa"><i></i>Biasa</label><label class="cb"><input type="radio" name="kuah" value="Kental"><i></i>Kental</label></div>
+    <h4 class="lvl"><span id="g3">3 · Level pedas</span><b id="namaLevel"></b></h4>
+    <div class="boxes six" id="lv" role="radiogroup" aria-labelledby="g3"><label class="cb"><input type="radio" name="lv" value="0" aria-label="0, Anak baik">0</label><label class="cb"><input type="radio" name="lv" value="1" aria-label="1, Anget-anget kuku">1</label><label class="cb"><input type="radio" name="lv" value="2" aria-label="2, Mulai keringetan">2</label><label class="cb"><input type="radio" name="lv" value="3" aria-label="3, Hidung meler">3</label><label class="cb"><input type="radio" name="lv" value="4" aria-label="4, Bibir jontor">4</label><label class="cb"><input type="radio" name="lv" value="5" aria-label="5, Pamit ke ortu">5</label></div>
+    <div class="total"><span>PERKIRAAN · <span id="gram">0</span> g</span><b id="total">Rp0</b><span class="hanko stamp" id="stamp" aria-hidden="true">済<small>DICAP</small></span></div>
+    <div class="aksi"><button class="btn" type="submit">Cap pesanan</button><button class="kosong" type="reset">Kosongkan</button></div>
+    <p class="pesan" id="pesanMsg" role="status">Isi sendiri, tinggal klik kotaknya.</p>
+  </form>
+</section>
+
+<section class="levels frame" id="levels">
+  <div class="levels-grid">
+    <div>
+      <h2 class="judul">Level<br>pedas<span class="aksen">makin ke bawah, makin panas</span></h2>
+      <p class="note">Cabe rawit segar, bukan bubuk. Level 4 ke atas udah nggak bisa dibalikin, ya.</p>
+    </div>
+    <div>
+      <div class="lv-row"><span class="hanko">零</span><div><h3>Anak baik</h3><small>Tanpa cabe, kencurnya tetap nendang</small></div><span class="chili"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+      <div class="lv-row"><span class="hanko">一</span><div><h3>Anget-anget kuku</h3><small>Buat yang baru kenalan</small></div><span class="chili"><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+      <div class="lv-row"><span class="hanko">二</span><div><h3>Mulai keringetan</h3><small>Paling laris</small></div><span class="chili"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span></div>
+      <div class="lv-row"><span class="hanko">三</span><div><h3>Hidung meler</h3><small>Siapin tisu</small></div><span class="chili"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></span></div>
+      <div class="lv-row"><span class="hanko">四</span><div><h3>Bibir jontor</h3><small>Pesan es teh duluan</small></div><span class="chili"><i></i><i></i><i></i><i></i><i class="off"></i></span></div>
+      <div class="lv-row max"><span class="hanko">五</span><div><h3>Pamit ke ortu</h3><small>Habis = es teh gratis tiap Jumat</small></div><span class="chili"><i></i><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BABAK 3 · PAPAN KEDAI ================= -->
+<section class="board on-dark frame" id="papan">
+  <div class="chapter"><span class="t">Lihat papan kedai</span><hr></div>
+  <div class="board-head">
+    <h2 class="judul"><span class="aksen">digantung di dinding</span>Promo minggu ini</h2>
+    <span class="today">HARI INI <b id="hariIni">JUMAT</b></span>
+  </div>
+  <div class="rail">
+    <div class="emas">
+      <div class="ema" data-hari="1"><div class="wood"><span class="day">SENIN · 月</span><h3>Senin sayur</h3><p>Sayur gratis 100 g</p><span class="when">Seharian · min. 20K</span></div></div>
+      <div class="ema" data-hari="2"><div class="wood"><span class="day">SELASA · 火</span><h3>Selasa ceker</h3><p>Ceker 2× lipat</p><span class="when">10.00 – 15.00</span></div></div>
+      <div class="ema" data-hari="4"><div class="wood"><span class="day">KAMIS · 木</span><h3>Kamis kampus</h3><p>Diskon 15% pakai KTM</p><span class="when">13.00 – 17.00</span></div></div>
+      <div class="ema" data-hari="5"><div class="wood"><span class="day">JUMAT · 金</span><h3>Jumat nyali</h3><p>Level 5 + es teh gratis</p><span class="when">Seharian · harus habis</span></div></div>
+      <div class="ema" data-hari="6"><div class="wood"><span class="day">SABTU · 土</span><h3>Sabtu rame</h3><p>Ber-4 bayar ber-3</p><span class="when">17.00 – 22.00</span></div></div>
+    </div>
+  </div>
+  <article class="event">
+    <div class="ph"><img src="assets/foto/pexels/kerupuk_pedas_mangkok.jpg" alt="Kerupuk pedas merah di mangkok, latar gelap"></div>
+    <div class="body">
+      <span class="tag"><span id="tglLomba">SABTU TERAKHIR</span> · CABANG DAGO</span>
+      <h3>Lomba makan level 5</h3>
+      <p>10 menit, satu mangkok, nol es teh. Pemenang dapet seblak gratis sebulan dan namanya dipajang di papan kedai.</p>
+      <div><a href="#pesan" class="btn" data-isi="5">Latihan level 5 dulu</a></div>
+    </div>
+  </article>
+</section>
+
+<section class="group" id="rame">
+  <div class="ph"><img src="assets/foto/pexels/bakso_dipegang.jpg" alt="Dua tangan memegang mangkok bakso dan mie" style="object-position:50% 50%" data-zoom></div>
+  <div class="txt">
+    <span class="aksen">bawa temen sekampung</span>
+    <h2 class="judul">Kamu yang rame,<br>kami yang masak.</h2>
+    <p>Bukber, ultah, sampai acara kantor. Pilih paket topping dan minuman, kami siapin mangkoknya. Bisa dine-in atau diantar.</p>
+    <div><button type="button" class="btn" id="bukaPaket">Lihat paket rame-rame</button></div>
+  </div>
+</section>
+
+<!-- ================= BABAK 4 · PAMIT ================= -->
+<section class="loc frame" id="lokasi">
+  <div class="chapter"><span class="t">Lentera udah nyala</span><hr></div>
+  <div class="loc-head">
+    <h2 class="judul">Dua kedai,<br>satu kencur.</h2>
+    <p>Dago yang kecil dan selalu antre, Buah Batu yang lebih luas dan buka sampai tengah malam.</p>
+  </div>
+  <div class="loc-grid">
+    <article class="card">
+      <div class="ph"><img src="assets/foto/pexels/bakso_mie.jpg" alt="Mie bakso kuah pedas dengan cabe rawit">
+        <div class="chochin"><span class="cap"></span><span class="body"><b>Dago</b></span><span class="cap"></span><span class="tassel"></span></div>
+        <p class="status" data-buka="10" data-tutup="21"><span>Buka sampai</span> <b>21.00</b></p></div>
+      <div class="row"><span>Jl. Contoh Dago No. 12 · 10.00 – 21.00</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Dago+Bandung" target="_blank" rel="noopener" class="link" aria-label="Petunjuk arah ke daerah Dago di Google Maps">Petunjuk arah →</a></div>
+    </article>
+    <article class="card">
+      <div class="ph"><img src="assets/foto/pexels/mie_rebus_telur.jpg" alt="Mie kuah dengan telur rebus di mangkok hitam, tampak atas">
+        <div class="chochin"><span class="cap"></span><span class="body"><b>Buah Batu</b></span><span class="cap"></span><span class="tassel"></span></div>
+        <p class="status" data-buka="10" data-tutup="24"><span>Buka sampai</span> <b>24.00</b></p></div>
+      <div class="row"><span>Jl. Contoh Buah Batu No. 45 · 10.00 – 24.00</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Buah+Batu+Bandung" target="_blank" rel="noopener" class="link" aria-label="Petunjuk arah ke daerah Buah Batu di Google Maps">Petunjuk arah →</a></div>
+    </article>
+  </div>
+</section>
+
+<section class="farewell fall" id="pamit">
+  <div class="box">
+    <span class="aksen">ごちそうさま · hatur nuhun</span>
+    <h2 class="judul">Seblaknya<br>udah panas.</h2>
+    <svg class="brush farewell-brush" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 26 C 110 12, 230 32, 330 20 S 520 14, 590 22"/></svg>
+    <div class="acts"><a href="#pesan" class="btn" data-isi>Pesan antar</a><a href="#rame" class="btn">Pesan rame-rame</a></div>
+  </div>
+</section>
+</main>
+
+<section class="pile" id="pile" aria-label="Tumpukan mangkok dan cap kedai">
+  <p class="pile-word judul" aria-hidden="true">Rarame<span>屋</span></p>
+  <div class="pile-items" aria-hidden="true"><img class="it bowl" src="assets/foto/potong/seblak_kuah_atas.png" alt="" draggable="false"><img class="it bowl sm" src="assets/foto/potong/mie_rebus_telur.png" alt="" draggable="false"><img class="it bowl" src="assets/foto/potong/kerupuk_pedas_mangkok.png" alt="" draggable="false"><img class="it bowl sm" src="assets/foto/potong/bakso_mie.png" alt="" draggable="false"><img class="it bowl" src="assets/foto/potong/seblak_kuah_atas_2.png" alt="" draggable="false"><span class="it hanko">辛<small>PEDAS</small></span><span class="it hanko kin">屋<small>2024</small></span><span class="it hanko">済<small>LUNAS</small></span><span class="it hanko">五</span><span class="it hanko kin">零</span><span class="it tiket">NO. 0427 · LEVEL 5</span><span class="it tiket pink">ES TEH GRATIS</span><span class="it tiket">Rp14.700</span></div>
+  <p class="pile-hint label">tarik &amp; lempar mangkoknya ↗</p>
+</section>
+
+<div class="foot-marquee" aria-hidden="true">
+  <div class="track"><span>Dago · buka 10.00 – 21.00</span><span>Buah Batu · buka 10.00 – 24.00</span><span>Bayar sesuai timbangan</span><span>Level 0 – 5</span></div>
+  <div class="track" aria-hidden="true"><span>Dago · buka 10.00 – 21.00</span><span>Buah Batu · buka 10.00 – 24.00</span><span>Bayar sesuai timbangan</span><span>Level 0 – 5</span></div>
+</div>
+<footer class="frame">
+  <div><span class="logo">Rarame<span>屋</span></span><p style="margin-top:1rem;max-width:20rem">Seblak racikan, cara kedai Jepang. Bandung sejak 2024.</p></div>
+  <div><h3>Jelajah</h3><ul><li><a href="#pesan">Cara pesan</a></li><li><a href="#papan">Promo &amp; acara</a></li><li><a href="#rame">Rame-rame</a></li><li><a href="#lokasi">Lokasi</a></li></ul></div>
+  <div><h3>Kedai</h3><ul><li>Dago · <span style="white-space:nowrap">0812-0000-0001</span></li><li>Buah Batu · <span style="white-space:nowrap">0812-0000-0002</span></li></ul></div>
+  <div><h3>Ikuti</h3><ul><li>Instagram</li><li>TikTok</li></ul></div>
+  <div class="legal"><span>Rarame屋 © 2026 · brand fiktif untuk studi UI</span><span>Foto: Pexels &amp; Openverse (lihat KREDIT.md di assets/foto)</span></div>
+</footer>
+
+<dialog class="paket" id="paket" aria-labelledby="paketJudul" data-lenis-prevent>
+  <span class="aksen">bawa temen sekampung</span>
+  <h2 class="judul" id="paketJudul">Paket rame-rame</h2>
+  <p>Topping campur, kuah dan level bebas. Hitungannya 420 g per orang.</p>
+  <ul>
+    <li><b>Ber-4</b><span>1,68 kg topping</span><strong>Rp58.800</strong></li>
+    <li><b>Ber-10</b><span>4,2 kg topping</span><strong>Rp147.000</strong></li>
+    <li><b>Ber-25</b><span>10,5 kg topping</span><strong>Rp367.500</strong></li>
+  </ul>
+  <form method="dialog"><button class="btn">Tutup</button></form>
+</dialog>
+
+
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+<script>
+
+/* ---------- kelopak sakura di bagian pamit ---------- */
+const fall=document.querySelector('.fall');
+for(let i=0;i<18;i++){const p=document.createElement('i');p.className='petal';
+  p.style.left=Math.random()*100+'%';p.style.animationDuration=(7+Math.random()*7)+'s';p.style.animationDelay=(-Math.random()*12)+'s';
+  p.style.setProperty('--dx',(Math.random()*160-80)+'px');p.style.transform=`scale(${.7+Math.random()*.7})`;fall.appendChild(p);}
+
+const nav=document.getElementById('nav');
+
+// mode capture Figma: tampilkan semua dalam keadaan akhir, tanpa animasi & UI melayang
+const capture=/figmacapture/.test(location.hash);
+if(capture)document.documentElement.classList.add('capture');
+const reduce=capture||matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- kertas pesanan: diisi contoh waktu discroll, lalu jadi milik pengunjung begitu disentuh ---------- */
+const root=document.documentElement, form=document.getElementById('paper'), msg=document.getElementById('pesanMsg');
+const steps=[...document.querySelectorAll('.order .step')], bars=[...document.querySelectorAll('.order .progress i')];
+const PER_GRAM=35, elGram=document.getElementById('gram'), elTotal=document.getElementById('total');
+let disentuh=false, pinOrder=null;
+root.classList.add('daftar');
+form.reset();
+const setStep=n=>{steps.forEach((s,i)=>s.classList.toggle('on',i===n));bars.forEach((b,i)=>b.classList.toggle('on',i<=n))};
+const namaLevel=document.getElementById('namaLevel');
+const hitung=()=>{const lv=form.querySelector('[name=lv]:checked');namaLevel.textContent=lv?lv.getAttribute('aria-label').split(', ')[1]:'';
+  const g=[...form.querySelectorAll('[name=top]:checked')].reduce((a,c)=>a+ +c.dataset.g,0);
+  elGram.textContent=g;elTotal.textContent='Rp'+(g*PER_GRAM).toLocaleString('id-ID');return g};
+const kurang=()=>!form.querySelector('[name=top]:checked')?['Pilih minimal satu topping dulu, ya.',0]:!form.kuah.value?['Kuahnya belum dipilih.',1]:!form.lv.value?['Level pedasnya belum dilingkari.',2]:null;
+const lepasCap=()=>form.classList.remove('dicap');
+setStep(0);hitung();
+form.addEventListener('change',e=>{disentuh=true;lepasCap();hitung();
+  const k=kurang();
+  setStep(!k?3:e.target.name==='top'?0:k[1]);
+  msg.textContent=k?(e.target.name==='top'&&k[1]>0?'Boleh tambah topping lagi, atau lanjut pilih kuah.':k[0]):'Lengkap! Tinggal dicap.';
+});
+form.addEventListener('focusin',()=>{disentuh=true});
+form.addEventListener('submit',e=>{e.preventDefault();disentuh=true;const k=kurang();
+  if(k){msg.textContent=k[0];setStep(k[1]);return}
+  setStep(3);form.classList.add('dicap');
+  msg.textContent=`Pesanan 0427 dicap, ${elTotal.textContent}. Ini cuma simulasi, ya.`;
+});
+form.addEventListener('reset',()=>{disentuh=true;lepasCap();setTimeout(()=>{hitung();setStep(0);msg.textContent='Kertasnya kosong lagi. Mulai dari topping.'})});
+// contoh pengisian, p = 0..1 dari posisi scroll
+const CONTOH=[['Kerupuk',.08],['Ceker',.15],['Bakso',.22],['Sayur',.29]];
+const isiContoh=p=>{if(disentuh)return;
+  CONTOH.forEach(([v,t])=>form.querySelector(`[value="${v}"]`).checked=p>=t);
+  form.querySelector('[value=Kental]').checked=p>=.46;
+  form.querySelector('[name=lv][value="3"]').checked=p>=.66;
+  form.classList.toggle('dicap',p>=.85);
+  hitung();setStep(p<.38?0:p<.58?1:p<.78?2:3)};
+
+/* ---------- waktu asli (WIB): hari promo, jam buka, tanggal lomba ---------- */
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'], BLN=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
+const wib=()=>new Date(Date.now()+7*36e5); // dibaca lewat getUTC*
+const papan=[...document.querySelectorAll('.ema')], dua=n=>String(n).padStart(2,'0');
+function waktu(){
+  const t=wib(),h=t.getUTCDay(),menit=t.getUTCHours()*60+t.getUTCMinutes();
+  document.getElementById('hariIni').textContent=HARI[h].toUpperCase();
+  document.getElementById('jamKertas').textContent=HARI[h].slice(0,3).toUpperCase()+' · '+dua(t.getUTCHours())+':'+dua(t.getUTCMinutes());
+  papan.forEach(e=>e.classList.toggle('today',+e.dataset.hari===h));
+  let d=0,kartu;while(!(kartu=papan.find(e=>+e.dataset.hari===(h+d)%7)))d++;
+  const teks=(d?'Besok: ':'Hari ini: ')+kartu.querySelector('h3').textContent+', '+kartu.querySelector('p').textContent;
+  document.querySelectorAll('.promo-hari').forEach(e=>{if(e.textContent!==teks)e.textContent=teks});
+  document.querySelectorAll('.card .status').forEach(s=>{const b=s.dataset.buka*60,c=s.dataset.tutup*60,buka=menit>=b&&menit<c;
+    const sisa=buka?c-menit:(b-menit+1440)%1440,j=Math.floor(sisa/60),m=sisa%60;
+    s.firstElementChild.textContent=buka?'Tutup dalam':'Buka lagi dalam';
+    s.querySelector('b').textContent=[j&&j+' jam',m&&m+' menit'].filter(Boolean).join(' ')});
+  // lomba: Sabtu terakhir tiap bulan
+  const sabtu=(y,b)=>{const x=new Date(Date.UTC(y,b+1,0));x.setUTCDate(x.getUTCDate()-(x.getUTCDay()+1)%7);return x};
+  let l=sabtu(t.getUTCFullYear(),t.getUTCMonth());if(l.getUTCDate()<t.getUTCDate())l=sabtu(t.getUTCFullYear(),t.getUTCMonth()+1);
+  document.getElementById('tglLomba').textContent='SABTU, '+l.getUTCDate()+' '+BLN[l.getUTCMonth()];
+}
+waktu();setInterval(waktu,20000);
+{const e=document.querySelector('.emas'),atur=()=>{const g=e.scrollWidth>e.clientWidth+2;g?e.setAttribute('tabindex','0'):e.removeAttribute('tabindex')};
+  e.setAttribute('role','group');e.setAttribute('aria-label','Promo mingguan');atur();addEventListener('resize',atur);
+  const k=e.querySelector('.today');if(k)e.scrollLeft=k.offsetLeft-(e.clientWidth-k.offsetWidth)/2}
+
+/* ---------- hero: foto ganti tiap 3,5 detik, memudar 1,4 detik (berhenti kalau hero nggak kelihatan / animasi dimatikan) ---------- */
+if(!reduce){
+  const foto=[document.querySelector('.entry .photo img.on')];let ke=0,tampak=true;
+  addEventListener('load',()=>document.querySelectorAll('.entry .photo img[data-src]').forEach(im=>{im.src=im.dataset.src;im.decode().then(()=>foto.push(im)).catch(()=>{})}));
+  new IntersectionObserver(([e])=>tampak=e.isIntersecting).observe(document.getElementById('entry'));
+  setInterval(()=>{if(root.classList.contains('berhenti')||!tampak||document.hidden||foto.length<2||root.classList.contains('loading'))return;
+    const lama=foto[ke];ke=(ke+1)%foto.length;
+    foto.forEach(f=>f.classList.remove('lama'));lama.classList.replace('on','lama');foto[ke].classList.add('on')},3500);
+}
+
+/* ---------- jeda semua gerakan yang jalan sendiri ---------- */
+const jeda=document.getElementById('jeda');
+if(reduce)jeda.remove();else jeda.addEventListener('click',()=>{const b=root.classList.toggle('berhenti');
+  jeda.setAttribute('aria-pressed',b);
+  window.gsap&&gsap.globalTimeline.getChildren(true,true,false).forEach(t=>{if(t.vars.repeat===-1)t.paused(b)})});
+
+/* ---------- menu HP, link dalam halaman, paket ---------- */
+let lenis=null;
+const burger=document.getElementById('burger'), menu=document.getElementById('menu');
+const bukaMenu=b=>{menu.classList.toggle('buka',b);burger.setAttribute('aria-expanded',b);burger.setAttribute('aria-label',b?'Tutup menu':'Buka menu')};
+burger.addEventListener('click',()=>bukaMenu(!menu.classList.contains('buka')));
+document.addEventListener('click',e=>{if(!nav.contains(e.target))bukaMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('buka')){bukaMenu(false);burger.focus()}});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href').slice(1),el=document.getElementById(id);if(!el)return;
+  e.preventDefault();bukaMenu(false);
+  if('isi' in a.dataset){ // datang buat pesan: kertas contoh dikosongkan
+    if(!disentuh){form.reset();disentuh=true}
+    if(a.dataset.isi){form.querySelector(`[name=lv][value="${a.dataset.isi}"]`).checked=true;lepasCap();hitung()}
+  }
+  const tuju=id==='pesan'&&pinOrder?pinOrder.start+2:(id==='pesan'&&innerWidth<=820&&'isi' in a.dataset?form:el).getBoundingClientRect().top+scrollY-(id==='pesan'&&!pinOrder?nav.offsetHeight+16:0);
+  lenis?lenis.scrollTo(tuju):scrollTo(0,tuju);
+  history.replaceState(null,'','#'+id);
+}));
+const paket=document.getElementById('paket');
+document.getElementById('bukaPaket').addEventListener('click',()=>{paket.showModal();lenis&&lenis.stop()});
+paket.addEventListener('close',()=>lenis&&lenis.start());
+paket.addEventListener('click',e=>{if(e.target===paket)paket.close()});
+
+if(window.gsap && !reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  lenis=new Lenis({lerp:.1});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+
+  ScrollTrigger.create({trigger:'#entry',start:()=>'bottom '+(nav.offsetHeight+document.querySelector('.entry .marquee').offsetHeight)+'px',onEnter:()=>nav.classList.add('solid'),onLeaveBack:()=>nav.classList.remove('solid')});
+
+  /* LOADING SCREEN: noren goyang selama memuat, lalu tersibak */
+  // kain digambar per baris di canvas: tiap baris geser sedikit terlambat dari baris di atasnya, jadi melambai kayak kain beneran
+  const loader=document.getElementById('loader');
+  const noren=(()=>{
+    const cv=document.getElementById('noren'),cx=cv.getContext('2d'),T=[['RA','SEBLAK'],['RA','RACIKAN'],['ME','BANDUNG'],['屋','SEJAK 2024']];
+    const DUR=1.5,LAG=.42,TUNDA=.1,TIANG=30,BARIS=4; // detik, detik, detik, px, px
+    const st={huruf:0,buka:0};let W,H,D,pw,polos,isi;
+    const halus=p=>{p=Math.min(1,Math.max(0,p));return p*p*p*(p*(p*6-15)+10)};
+    const tekstur=(k,tulis)=>{const c=document.createElement('canvas');c.width=Math.ceil(pw*D);c.height=Math.ceil(H*D);const g=c.getContext('2d');g.scale(D,D);
+      // ujung bawah sedikit melengkung
+      g.beginPath();g.moveTo(0,0);g.lineTo(pw,0);g.lineTo(pw,H-16);g.bezierCurveTo(pw*.72,H-2-(k%2)*6,pw*.3,H-10+(k%2)*8,0,H-14);g.closePath();g.clip();
+      g.fillStyle='#CA2F1A';g.fillRect(0,0,pw,H);
+      // lipatan vertikal
+      const f=g.createLinearGradient(0,0,pw,0);
+      for(let i=0;i<=24;i++){const u=i/24,v=Math.sin(u*Math.PI*5+k*1.7)*.5+Math.sin(u*Math.PI*9+k*2.9)*.3;f.addColorStop(u,v>0?`rgba(255,190,150,${v*.13})`:`rgba(70,8,0,${-v*.26})`)}
+      g.fillStyle=f;g.fillRect(0,0,pw,H);
+      const b=g.createLinearGradient(0,0,0,H);b.addColorStop(0,'rgba(50,5,0,.34)');b.addColorStop(.16,'rgba(50,5,0,0)');b.addColorStop(.8,'rgba(50,5,0,0)');b.addColorStop(1,'rgba(50,5,0,.16)');g.fillStyle=b;g.fillRect(0,0,pw,H);
+      if(tulis){const rem=parseFloat(getComputedStyle(root).fontSize),z=Math.min(Math.max(4*rem,W*.09),10*rem,pw*.62);
+        g.textAlign='center';g.textBaseline='middle';g.fillStyle='#F6EBDD';
+        g.font=z+'px '+(k===3?'"Hiragino Mincho ProN","Yu Mincho",serif':'"Potta One",sans-serif');g.fillText(T[k][0],pw/2,H*.48);
+        g.globalAlpha=.8;g.font=Math.min(.85*rem,pw*.11)+'px "DotGothic16",monospace';g.fillText(T[k][1],pw/2,H*.48+z*.5+1.9*rem)}
+      return c};
+    const ukur=()=>{W=innerWidth;H=innerHeight;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D;pw=W/4+2;
+      polos=T.map((_,k)=>tekstur(k,false));isi=T.map((_,k)=>tekstur(k,true))};
+    const lapis=(tex,a,t)=>{cx.globalAlpha=a;
+      for(const k of [0,3,1,2]){const kiri=k<2,x0=k*W/4-1,tunda=(k===1||k===2)?0:TUNDA;
+        for(let y=0;y<H;y+=BARIS){const u=y/H,
+          ayun=Math.pow(u,1.4)*(13*Math.sin(t*1.25-u*1.9+k*.55)+5*Math.sin(t*2.3-u*4.2+k*1.7)),
+          p=halus((st.buka-tunda-u*LAG)/DUR),
+          w=pw*(1-.5*p), // kain mengumpul waktu ditarik
+          jauh=kiri?-(x0+pw+60):(W-x0+60),
+          x=x0+(kiri?0:pw-w)+jauh*p+ayun*(1-p*.4),
+          naik=-26*Math.sin(Math.PI*p)*u;
+          if(x>W||x+w<0)continue;
+          cx.drawImage(tex[k],0,y*D,tex[k].width,BARIS*D,x*D,(y+naik)*D,w*D,(BARIS+1)*D)}}
+      cx.globalAlpha=1};
+    const gambar=()=>{const t=performance.now()/1000;cx.clearRect(0,0,cv.width,cv.height);
+      if(st.huruf<1)lapis(polos,1,t);
+      if(st.huruf>0)lapis(isi,st.huruf,t);
+      // tiang kayu, naik keluar layar waktu tirai dibuka
+      const n=halus((st.buka-.5)/.9)*(TIANG+12);cx.fillStyle='#1E1A1A';cx.fillRect(0,-n*D,W*D,TIANG*D);cx.fillStyle='#6b4a2b';cx.fillRect(0,(TIANG-9-n)*D,W*D,9*D)};
+    ukur();addEventListener('resize',ukur);gsap.ticker.add(gambar);
+    return{st,total:DUR+LAG+TUNDA,ukur,stop(){gsap.ticker.remove(gambar);removeEventListener('resize',ukur)}};
+  })();
+  Promise.race([Promise.all([document.fonts.load('40px "Potta One"','RAME'),document.fonts.load('14px "DotGothic16"','SEBLAK')]),new Promise(r=>setTimeout(r,2500))])
+    .then(()=>{noren.ukur();gsap.to(noren.st,{huruf:1,duration:.6,ease:'power1.inOut'})});
+  lenis.stop();
+  // cukup tunggu foto hero + font; foto lain boleh nyusul
+  const heroImg=document.querySelector('.entry .photo img');
+  const pageReady=heroImg.complete?Promise.resolve():new Promise(r=>['load','error'].forEach(ev=>heroImg.addEventListener(ev,r,{once:true})));
+  const fontsReady=Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]);
+  const minShow=new Promise(r=>setTimeout(r,1900));     // biar tirainya sempat keliatan
+  const failsafe=new Promise(r=>setTimeout(r,4500));    // jangan sampai user kekunci
+  let opened=false;
+  Promise.race([Promise.all([pageReady,minShow,fontsReady]),failsafe]).then(()=>{
+    if(opened)return; opened=true;
+    gsap.timeline({onComplete:()=>{noren.stop();loader.remove();document.documentElement.classList.remove('loading');lenis.start();ScrollTrigger.refresh()}})
+      .to(noren.st,{buka:noren.total,duration:noren.total,ease:'none'},0)
+      .to(loader,{backgroundColor:'rgba(30,26,26,0)',duration:.5,ease:'none'},0)
+      .fromTo('.entry .photo img',{scale:1.2},{scale:1.04,duration:2.4,ease:'power2.out'},.15)
+      .from('.entry .welcome > div',{y:50,opacity:0,duration:1.2,ease:'power3.out'},1);
+  });
+  // hero setelah tirai: foto bergeser pelan waktu discroll
+  gsap.to('.entry .photo',{yPercent:18,ease:'none',scrollTrigger:{trigger:'#entry',start:'top top',end:'bottom top',scrub:true}});
+
+  /* tesis: kata menyala satu-satu */
+  const th=document.getElementById('thesis');
+  th.innerHTML=th.innerHTML.replace(/(<em>.*?<\/em>|[^\s<]+)/g,'<span class="w">$1</span>');
+  gsap.to('#thesis .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#thesis',start:'top 80%',end:'bottom 45%',scrub:true}});
+  gsap.from('.thesis .hanko',{scale:2.4,opacity:0,rotate:-30,duration:.5,ease:'back.out(2)',stagger:.25,scrollTrigger:{trigger:'.thesis',start:'top 60%'}});
+
+  /* BABAK 2: parallax foto cerita */
+  gsap.utils.toArray('[data-speed]').forEach(el=>gsap.to(el,{yPercent:parseFloat(el.dataset.speed)*100,ease:'none',scrollTrigger:{trigger:'.story',start:'top bottom',end:'bottom top',scrub:true}}));
+  gsap.from('.story h2, .story p',{y:40,opacity:0,stagger:.12,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.story-grid',start:'top 70%'}});
+
+  /* kertas pesanan: desktop dipin & terisi contoh; HP dan layar pendek langsung diisi sendiri */
+  gsap.from('#paper',{y:120,rotate:6,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'#pesan',start:'top 55%'}});
+  gsap.matchMedia().add('(min-width:821px) and (min-height:780px)',()=>{
+    root.classList.remove('daftar');
+    pinOrder=ScrollTrigger.create({trigger:'#pesan',start:'top top',end:'+=220%',pin:true,onUpdate:t=>isiContoh(t.progress)});
+    return()=>{root.classList.add('daftar');pinOrder=null};
+  });
+
+  /* level pedas: section memanas */
+  gsap.fromTo('#levels',{backgroundColor:'#F6EBDD'},{backgroundColor:'#F9CDBF',ease:'none',scrollTrigger:{trigger:'#levels',start:'top 60%',end:'bottom 70%',scrub:true}});
+  gsap.from('.lv-row',{x:60,opacity:0,stagger:.12,duration:.7,ease:'power3.out',scrollTrigger:{trigger:'#levels',start:'top 60%'}});
+  gsap.from('.lv-row .hanko',{scale:2,opacity:0,stagger:.12,duration:.4,ease:'back.out(2.5)',delay:.25,scrollTrigger:{trigger:'#levels',start:'top 60%'}});
+
+  /* BABAK 3: papan kayu turun lalu berayun */
+  gsap.utils.toArray('.ema').forEach((e,i)=>{
+    gsap.timeline({scrollTrigger:{trigger:'.rail',start:'top 75%'}})
+      .from(e,{yPercent:-60,opacity:0,rotate:i%2?10:-10,duration:.8,delay:i*.12,ease:'back.out(1.6)'})
+      .to(e,{rotate:i%2?1.5:-1.5,duration:2+i*.2,yoyo:true,repeat:-1,ease:'sine.inOut'});
+  });
+  gsap.from('.event',{y:80,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.event',start:'top 80%'}});
+  gsap.fromTo('[data-zoom]',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.group',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* BABAK 4: lentera menyala */
+  gsap.utils.toArray('.card').forEach((c,i)=>{
+    ScrollTrigger.create({trigger:c,start:'top 65%',onEnter:()=>setTimeout(()=>c.classList.add('lit'),i*350),onLeaveBack:()=>c.classList.remove('lit')});
+    gsap.from(c.querySelector('.chochin'),{y:-80,opacity:0,duration:1,delay:i*.2,ease:'back.out(1.4)',scrollTrigger:{trigger:c,start:'top 75%'}});
+  });
+  gsap.from('.farewell .box',{scale:.85,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.farewell',start:'top 70%'}});
+
+}else{
+  // tanpa animasi: semua tampil penuh
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('lit'));
+  document.getElementById('loader').remove();document.documentElement.classList.remove('loading');
+  nav.classList.add('solid');
+}
+</script>
+<script>
+/* ===== tambahan: kuas, foto tempel, tumpukan mangkok ===== */
+if(!reduce){
+  gsap.registerPlugin(DrawSVGPlugin);
+  // sapuan kuas tergambar
+  gsap.set('.brush path',{drawSVG:'0%'});
+  const heroBrushIn=()=>gsap.to('.hero-brush path',{drawSVG:'100%',duration:.9,ease:'power2.inOut'});
+  const lo=document.getElementById('loader');
+  if(lo){new MutationObserver((m,o)=>{if(!document.getElementById('loader')){o.disconnect();setTimeout(heroBrushIn,700)}}).observe(document.body,{childList:true})}else heroBrushIn();
+  gsap.to('.brush.under path',{drawSVG:'100%',ease:'none',scrollTrigger:{trigger:'#thesis',start:'top 55%',end:'center 40%',scrub:true}});
+  gsap.to('.farewell-brush path',{drawSVG:'100%',duration:1,ease:'power2.inOut',delay:.5,scrollTrigger:{trigger:'.farewell',start:'top 60%'}});
+  // foto tempel: miring berubah pelan waktu discroll
+  gsap.fromTo('.story .pic.a',{rotate:-9},{rotate:-2,ease:'none',scrollTrigger:{trigger:'.story',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.story .pic.b',{rotate:9},{rotate:3,ease:'none',scrollTrigger:{trigger:'.story',start:'top bottom',end:'bottom top',scrub:true}});
+}
+
+/* tumpukan mangkok: jatuh pakai fisika, bisa ditarik */
+(function(){
+  const pile=document.getElementById('pile'); if(!pile||!window.Matter)return;
+  const {Engine,Bodies,Composite,Body,Mouse,MouseConstraint,Runner,Events}=Matter;
+  const els=[...pile.querySelectorAll('.it')];
+  const ready=Promise.all(els.filter(e=>e.tagName==='IMG').map(im=>im.complete?0:new Promise(r=>im.onload=im.onerror=r)));
+  ready.then(()=>{
+    let W=pile.clientWidth,H=pile.clientHeight;
+    const engine=Engine.create({gravity:{y:1.2}});
+    const wall={isStatic:true,render:{visible:false}};
+    const ground=Bodies.rectangle(W/2,H+60,W*3,120,wall),
+          left=Bodies.rectangle(-60,H/2,120,H*4,wall), right=Bodies.rectangle(W+60,H/2,120,H*4,wall);
+    Composite.add(engine.world,[ground,left,right]);
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    const bodies=els.map((el,i)=>{
+      const w=el.offsetWidth,h=el.offsetHeight, x=rnd(w,W-w), y=-rnd(150,1400);
+      const opt={restitution:.28,friction:.5,frictionAir:.012,angle:rnd(-.6,.6)};
+      const b=el.classList.contains('bowl')?Bodies.circle(x,y,w/2,opt):Bodies.rectangle(x,y,w,h,{...opt,chamfer:{radius:Math.min(12,h/2-1)}});
+      b.el=el;b.w=w;b.h=h;return b;
+    });
+    Composite.add(engine.world,bodies);
+    const draw=()=>bodies.forEach(b=>{b.el.style.transform=`translate(${b.position.x-b.w/2}px,${b.position.y-b.h/2}px) rotate(${b.angle}rad)`});
+    Events.on(engine,'afterUpdate',draw);
+    addEventListener('resize',()=>{W=pile.clientWidth;H=pile.clientHeight;
+      Body.setPosition(ground,{x:W/2,y:H+60});Body.setPosition(right,{x:W+60,y:H/2});Body.setPosition(left,{x:-60,y:H/2});});
+    if(reduce){ // diam: hitung tumpukan sampai tenang, tampilkan sekali
+      bodies.forEach((b,i)=>Body.setPosition(b,{x:(i+.5)/bodies.length*W,y:-i*120}));
+      for(let i=0;i<1200;i++)Engine.update(engine,1000/60); draw(); return;
+    }
+    if(matchMedia('(pointer:fine)').matches){
+      const mouse=Mouse.create(pile);
+      ['mousewheel','DOMMouseScroll','wheel'].forEach(ev=>mouse.element.removeEventListener(ev,mouse.mousewheel));
+      Composite.add(engine.world,MouseConstraint.create(engine,{mouse,constraint:{stiffness:.18,damping:.1}}));
+    }
+    const runner=Runner.create(); let started=false;
+    ScrollTrigger.create({trigger:pile,start:'top 70%',end:'bottom top',
+      onEnter:()=>{if(!started){started=true;Runner.run(runner,engine)}else runner.enabled=true},
+      onEnterBack:()=>{if(started)runner.enabled=true}, onLeave:()=>runner.enabled=false, onLeaveBack:()=>runner.enabled=false});
+  });
+})();
+</script>
+</body>
+</html>
