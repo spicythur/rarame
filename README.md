@@ -1,5 +1,7 @@
 # Rarame屋
 
+**Live**: [rarame.vercel.app](https://rarame.vercel.app)
+
 Landing page konsep untuk kedai seblak racikan Bandung dengan cara pesan kedai Jepang: centang topping, pilih kuah, tentukan level pedas.
 
 Proyek latihan UI. Kedai dan menunya fiktif.
